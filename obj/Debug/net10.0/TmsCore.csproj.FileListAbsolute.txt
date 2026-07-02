@@ -1,0 +1,14 @@
+/Users/fayemezengie/TmsCore/bin/Debug/net10.0/TmsCore
+/Users/fayemezengie/TmsCore/bin/Debug/net10.0/TmsCore.deps.json
+/Users/fayemezengie/TmsCore/bin/Debug/net10.0/TmsCore.runtimeconfig.json
+/Users/fayemezengie/TmsCore/bin/Debug/net10.0/TmsCore.dll
+/Users/fayemezengie/TmsCore/bin/Debug/net10.0/TmsCore.pdb
+/Users/fayemezengie/TmsCore/obj/Debug/net10.0/TmsCore.GeneratedMSBuildEditorConfig.editorconfig
+/Users/fayemezengie/TmsCore/obj/Debug/net10.0/TmsCore.AssemblyInfoInputs.cache
+/Users/fayemezengie/TmsCore/obj/Debug/net10.0/TmsCore.AssemblyInfo.cs
+/Users/fayemezengie/TmsCore/obj/Debug/net10.0/TmsCore.csproj.CoreCompileInputs.cache
+/Users/fayemezengie/TmsCore/obj/Debug/net10.0/TmsCore.dll
+/Users/fayemezengie/TmsCore/obj/Debug/net10.0/refint/TmsCore.dll
+/Users/fayemezengie/TmsCore/obj/Debug/net10.0/TmsCore.pdb
+/Users/fayemezengie/TmsCore/obj/Debug/net10.0/TmsCore.genruntimeconfig.cache
+/Users/fayemezengie/TmsCore/obj/Debug/net10.0/ref/TmsCore.dll
