@@ -1,6 +1,9 @@
+
+using System;
+
 namespace TmsCore.Exceptions;
 
-public class CapacityReachedException : Exception
+public class CapacityReachedException : InvalidOperationException
 {
     public string CourseCode { get; }
 
@@ -10,3 +13,4 @@ public class CapacityReachedException : Exception
         CourseCode = courseCode;
     }
 }
+
