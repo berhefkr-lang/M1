@@ -1,159 +1,136 @@
-﻿using TmsCore.Helpers;
-using TmsCore.Models;
+﻿using TmsCore.Models;
 using TmsCore.Services;
-using TmsCore.Exceptions;
 
-Console.WriteLine("===== TMS CORE M1 =====");
+Console.WriteLine("===== M1 SESSION 2 =====");
 
-// Students
-List<Student> students =
-[
-    new Student { Id = "STU-001", Name = "Abeba", Age = 22, GPA = 3.8m },
-    new Student { Id = "STU-002", Name = "Helen", Age = 24, GPA = 2.7m },
-    new Student { Id = "STU-003", Name = "Sara", Age = 21, GPA = 3.9m }
-];
+// =====================================================
+// SERVICE LAYER TESTS (SESSION 2 CORE)
+// =====================================================
 
-// GPA STATUS
-Console.WriteLine("\n--- GPA STATUS ---");
+var service = new EnrollmentService();
 
-foreach (var s in students)
+// TEST 1 — VALID REGISTRATION
+var validStudent = new Student
 {
-    string status = s.GPA switch
-    {
-        >= 3.5m => "Honors",
-        >= 2.5m => "Good Standing",
-        >= 2.0m => "Probation",
-        _ => "Academic Warning"
-    };
+    Id = "S1",
+    Name = "Abeba",
+    Age = 20,
+    GPA = 3.8m
+};
 
-    Console.WriteLine($"{s.Name}: {status}");
+var validCourse = new Course
+{
+    Code = "CS-401",
+    Title = "Advanced C#",
+    Capacity = 30,
+    EnrolledCount = 0
+};
+
+var result = service.ProcessRegistration(validStudent, validCourse);
+
+Console.WriteLine($"Enrolled: {result.StudentId} in {result.CourseCode}");
+
+
+// TEST 2 — NULL STUDENT
+try
+{
+    service.ProcessRegistration(null, validCourse);
+}
+catch (ArgumentNullException ex)
+{
+    Console.WriteLine($"Guard caught: {ex.ParamName}");
 }
 
-// DICTIONARY
-Console.WriteLine("\n--- DICTIONARY LOOKUP ---");
 
-Dictionary<string, Student> registry = new()
+// TEST 3 — FULL COURSE
+var fullCourse = new Course
 {
-    ["STU-001"] = students[0],
-    ["STU-002"] = students[1],
-    ["STU-003"] = students[2]
+    Code = "CS-402",
+    Title = "Full Course",
+    Capacity = 1,
+    EnrolledCount = 1
 };
-
-Student found = registry["STU-001"];
-
-Console.WriteLine($"Found Student: {found.Name}");
-
-// ADVANCED LINQ
-Console.WriteLine("\n--- TOP GPA ---");
-
-Student topStudent = students
-    .OrderByDescending(s => s.GPA)
-    .First();
-
-Console.WriteLine($"Top Student: {topStudent.Name}");
-
-Console.WriteLine("\n--- STUDENT COUNT ---");
-
-Console.WriteLine($"Total Students: {students.Count}");
-
-Console.WriteLine("\n--- ANY HONORS? ---");
-
-bool hasHonors = students.Any(s => s.GPA >= 3.5m);
-
-Console.WriteLine(hasHonors);
-
-// COURSE
-Course course = new()
-{
-    CourseCode = "CS101",
-    Title = "C# Basics",
-    Capacity = 2,
-    Fee = 5000m
-};
-
-// REPORT HELPER
-ReportHelper.PrintStudents(students);
-
-ReportHelper.PrintHonors(students);
-
-ReportHelper.PrintAverageGpa(students);
-
-// PARALLEL ASYNC
-Console.WriteLine("\n--- PARALLEL ASYNC ---");
-
-Task task1 = Task.Delay(2000);
-Task task2 = Task.Delay(2000);
-Task task3 = Task.Delay(2000);
-
-await Task.WhenAll(task1, task2, task3);
-
-Console.WriteLine("All async tasks completed together");
-
-// RECORD
-var enrollment = new EnrollmentRecord(
-    "STU-001",
-    "CS101",
-    DateTime.UtcNow
-);
-
-Console.WriteLine("\n--- ENROLLMENT RECORD ---");
-
-Console.WriteLine(enrollment);
-
-// QUIZ
-Quiz quiz = new()
-{
-    Title = "C# Quiz",
-    CorrectAnswers = 18,
-    TotalQuestions = 20
-};
-
-Console.WriteLine($"\nQuiz Grade: {quiz.CalculateGrade()}%");
-
-// ASYNC
-Console.WriteLine("\n--- ASYNC ---");
-
-await Task.Delay(1000);
-
-Console.WriteLine("Async operation completed");
-
-// ENROLLMENT SERVICE
-Console.WriteLine("\n--- ENROLLMENT SERVICE ---");
-
-EnrollmentService service = new();
 
 try
 {
-    await service.EnrollAsync(students[0], course);
-
-    await service.EnrollAsync(students[1], course);
-
-    // Third should fail
-    await service.EnrollAsync(students[2], course);
+    service.ProcessRegistration(validStudent, fullCourse);
 }
-catch (CapacityReachedException ex)
+catch (InvalidOperationException ex)
 {
-    Console.WriteLine($"ERROR: {ex.Message}");
+    Console.WriteLine($"Business rule: {ex.Message}");
 }
 
-Console.WriteLine("\n--- FINAL ENROLLMENTS ---");
 
-foreach (var e in service.GetEnrollments())
+// =====================================================
+// EXERCISE 5 — ANALYTICS DASHBOARD (LINQ)
+// =====================================================
+
+List<Student> students =
+[
+    new Student { Id = "S1", Name = "Abeba", Age = 22, GPA = 3.8m },
+    new Student { Id = "S2", Name = "Kidane", Age = 21, GPA = 2.4m },
+    new Student { Id = "S3", Name = "Dawit", Age = 20, GPA = 3.1m },
+    new Student { Id = "S4", Name = "Sara", Age = 23, GPA = 3.9m },
+    new Student { Id = "S5", Name = "Frehiwot", Age = 19, GPA = 2.0m },
+    new Student { Id = "S6", Name = "Yonas", Age = 24, GPA = 3.5m },
+    new Student { Id = "S7", Name = "Meron", Age = 22, GPA = 1.8m },
+    new Student { Id = "S8", Name = "Tesfaye", Age = 21, GPA = 2.9m }
+];
+
+
+// STEP 2 — Honors Leaderboard
+var leaderboard = students
+    .Where(s => s.GPA >= 3.5m)
+    .OrderByDescending(s => s.GPA)
+    .Select(s => s.Name)
+    .ToList();
+
+Console.WriteLine($"\nFound {leaderboard.Count} Honors Students:");
+
+foreach (var name in leaderboard)
 {
-    Console.WriteLine(
-        $"{e.StudentId} enrolled in {e.CourseCode}"
-    );
+    Console.WriteLine($"- {name}");
 }
 
-// LAB ASSIGNMENT
-Console.WriteLine("\n--- LAB ASSIGNMENT ---");
 
-LabAssignment lab = new()
+// STEP 3 — Class Average
+decimal averageGpa = students.Average(s => s.GPA);
+Console.WriteLine($"\nClass Average GPA: {averageGpa:F2}");
+
+
+// STEP 4 — Academic Standing Groups
+var standingGroups = students.GroupBy(s => s.GPA switch
 {
-    Title = "EF Core Lab",
-    Score = 95m
-};
+    >= 3.5m => "Honors",
+    >= 2.5m => "Good Standing",
+    >= 2.0m => "Probation",
+    _ => "Academic Warning"
+});
 
-Console.WriteLine(
-    $"Lab Grade: {lab.CalculateGrade()}%"
-);
+Console.WriteLine("\n--- Academic Standing Report ---");
+
+foreach (var group in standingGroups)
+{
+    Console.WriteLine($"\n{group.Key} ({group.Count()}):");
+
+    foreach (var s in group)
+    {
+        Console.WriteLine($" {s.Name} GPA: {s.GPA}");
+    }
+}
+
+
+// STEP 5 — Collection Expressions + Spread
+string[] backendCourses = ["C#", "ASP.NET Core"];
+string[] frontendCourses = ["TypeScript", "Angular"];
+
+string[] allCourses =
+[
+    ..backendCourses,
+    ..frontendCourses,
+    "Capstone"
+];
+
+Console.WriteLine($"\nFull curriculum: {string.Join(", ", allCourses)}");
+
+Console.WriteLine("\n===== SESSION 2 COMPLETE =====");

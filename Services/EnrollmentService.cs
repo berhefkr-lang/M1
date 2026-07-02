@@ -1,42 +1,42 @@
 using TmsCore.Models;
-using TmsCore.Exceptions;
 
 namespace TmsCore.Services;
 
 public class EnrollmentService
 {
-    private readonly List<EnrollmentRecord> _enrollments = [];
-
-    public async Task EnrollAsync(Student student, Course course)
+    public EnrollmentRecord ProcessRegistration(
+        Student? student,
+        Course? course)
     {
-        // Simulate database delay
-        await Task.Delay(1000);
+        // Guard Clauses
+        if (student is null)
+            throw new ArgumentNullException(nameof(student));
 
-        // Validation
-        if (course.Capacity <= 0)
+        if (course is null)
+            throw new ArgumentNullException(nameof(course));
+
+        if (course.EnrolledCount >= course.Capacity)
+            throw new InvalidOperationException(
+                "Course is full."
+            );
+
+        // Switch Expression
+        string standing = student.GPA switch
         {
-            throw new CapacityReachedException(course.CourseCode);
-        }
-
-        // Create enrollment
-        EnrollmentRecord enrollment = new(
-            student.Id,
-            course.CourseCode,
-            DateTime.UtcNow
-        );
-
-        _enrollments.Add(enrollment);
-
-        // Reduce capacity
-        course.Capacity--;
+            >= 3.5m => "Honors",
+            >= 2.5m => "Good Standing",
+            _ => "Academic Warning"
+        };
 
         Console.WriteLine(
-            $"{student.Name} enrolled in {course.Title}"
+            $"{student.Name} is in {standing}."
         );
-    }
 
-    public List<EnrollmentRecord> GetEnrollments()
-    {
-        return _enrollments;
+        // Return Record
+        return new EnrollmentRecord(
+            student.Id,
+            course.Code,
+            DateTime.UtcNow
+        );
     }
 }

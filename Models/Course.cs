@@ -2,7 +2,7 @@ namespace TmsCore.Models;
 
 public class Course
 {
-    public required string CourseCode { get; set; }
+    public required string Code { get; set; }
 
     public string Title
     {
@@ -24,11 +24,5 @@ public class Course
             : throw new ArgumentOutOfRangeException(nameof(value));
     }
 
-    public decimal Fee
-    {
-        get;
-        set => field = value >= 0
-            ? value
-            : throw new ArgumentOutOfRangeException(nameof(value));
-    }
+    public int EnrolledCount { get; set; }
 }

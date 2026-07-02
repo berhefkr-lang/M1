@@ -12,3 +12,4 @@
 /Users/fayemezengie/TmsCore/obj/Debug/net10.0/TmsCore.pdb
 /Users/fayemezengie/TmsCore/obj/Debug/net10.0/TmsCore.genruntimeconfig.cache
 /Users/fayemezengie/TmsCore/obj/Debug/net10.0/ref/TmsCore.dll
+/Users/fayemezengie/TmsCore/obj/Debug/net10.0/TmsCore.sourcelink.json
